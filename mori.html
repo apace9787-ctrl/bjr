@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Бидний Болзоо ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    position:relative;
+}
+
+/* BACKGROUND */
+
+@keyframes bgMove{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* HEARTS */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    bottom:-50px;
+    opacity:0.7;
+    animation:floatHeart linear infinite;
+}
+
+@keyframes floatHeart{
+
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:0.8;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* CARD */
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:620px;
+    padding:35px;
+    border-radius:35px;
+    text-align:center;
+    color:white;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+    0 20px 60px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+
+    animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:34px;
+    margin-bottom:20px;
+    font-weight:700;
+    text-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.subtitle{
+    font-size:16px;
+    opacity:0.9;
+    margin-bottom:30px;
+}
+
+/* BUTTONS */
+
+.btns{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    position:relative;
+}
+
+button{
+    border:none;
+    outline:none;
+    cursor:pointer;
+    transition:0.25s;
+    font-family:'Poppins',sans-serif;
+}
+
+#yesBtn{
+    width:190px;
+    padding:16px;
+    border-radius:50px;
+    background:white;
+    color:#a18cd1;
+    font-size:18px;
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+#yesBtn:hover{
+    transform:scale(1.05);
+}
+
+#noBtn{
+    width:190px;
+    padding:16px;
+    border-radius:50px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    border:2px solid rgba(255,255,255,0.8);
+    font-size:18px;
+    font-weight:700;
+    position:fixed;
+    left:62%;
+    top:56%;
+    backdrop-filter:blur(10px);
+}
+
+#noBtn:hover{
+    background:rgba(255,255,255,0.2);
+}
+
+/* FORM */
+
+.hidden{
+    display:none;
+}
+
+form{
+    text-align:left;
+}
+
+label{
+    display:block;
+    margin:18px 0 8px;
+    font-weight:600;
+}
+
+select,
+textarea{
+    width:100%;
+    border:none;
+    border-radius:18px;
+    padding:14px;
+    font-size:15px;
+    font-family:'Poppins',sans-serif;
+    background:rgba(255,255,255,0.92);
+    color:#444;
+}
+
+textarea{
+    height:110px;
+    resize:none;
+}
+
+.submitBtn{
+    width:100%;
+    margin-top:25px;
+    padding:16px;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff758c,#ff7eb3);
+    color:white;
+    font-size:18px;
+    font-weight:700;
+}
+
+.submitBtn:hover{
+    transform:translateY(-3px) scale(1.02);
+}
+
+.hint{
+    text-align:center;
+    margin-top:15px;
+    opacity:0.85;
+    font-size:14px;
+}
+
+.success{
+    font-size:24px;
+    line-height:1.8;
+}
+
+@media(max-width:600px){
+
+    .btns{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    #yesBtn{
+        width:100%;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    .card{
+        padding:25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts"></div>
+
+<!-- YOUTUBE MUSIC -->
+
+<iframe
+id="musicFrame"
+width="0"
+height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<!-- PAGE 1 -->
+
+<div class="card" id="page1">
+
+<h1>
+Надтай болзоонд явах уу? ❤️
+</h1>
+
+<div class="subtitle">
+Чамтай хамт өнгөрүүлэх мөч бүр миний хамгийн дуртай кино шиг ✨
+</div>
+
+<div class="btns">
+
+<button id="yesBtn" onclick="startBolzoo()">
+Тийм 💌
+</button>
+
+<button id="noBtn">
+Үгүй 😭
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div
+id="page2"
+class="card hidden"
+style="max-height:85vh; overflow-y:auto;">
+
+<form onsubmit="return thankYouMessage()">
+
+<h1>
+Сонголтоо хийгээрэй ✨
+</h1>
+
+<label>📅 Хэзээ?</label>
+<select id="dateSelect"></select>
+
+<label>⏰ Хэдэн цагт?</label>
+<select id="timeSelect"></select>
+
+<label>🍴 Юу идэх вэ?</label>
+
+<select>
+<option>Миний гарын хоол 👨‍🍳</option>
+<option>Пицца 🍕</option>
+<option>Солонгос BBQ 🥩</option>
+<option>Ттокбокки 🌶️</option>
+<option>Рамён 🍜</option>
+<option>Шарсан тахиа 🍗</option>
+</select>
+
+<label>🎡 Юу хийх вэ?</label>
+
+<select>
+<option>Кино үзэх 🎬</option>
+<option>Хан мөрөн дээр алхах 🌃</option>
+<option>Караоке 🎤</option>
+<option>Тоглоомын төв 🎮</option>
+<option>Од харах 🌌</option>
+<option>Кафе орох ☕</option>
+</select>
+
+<label>📍 Хаана уулзах вэ?</label>
+
+<select>
+<option>Танай гэрийн үүд 🏠</option>
+<option>Hongdae 🚇</option>
+<option>Gangnam 🌆</option>
+<option>Han River 🌉</option>
+</select>
+
+<label>💭 Нэмэлт зүйл?</label>
+
+<textarea placeholder="Энд хүссэнээ бичээрэй ❤️"></textarea>
+
+<div class="hint">
+Дуугаа сонсоод сонголтоо хийгээрэй 🎵
+</div>
+
+<button class="submitBtn">
+Баталгаажуулах 💖
+</button>
+
+</form>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="card hidden" id="page3">
+
+<div class="success">
+
+💌<br><br>
+
+Баярлалаа ❤️<br>
+
+Би тэр өдрийг маш их догдлон хүлээх болно ✨<br><br>
+
+Удахгүй уулзацгаая 🌹
+
+</div>
+
+</div>
+
+<script>
+
+/* HEARTS */
+
+const heartsContainer =
+document.querySelector('.hearts');
+
+for(let i=0;i<45;i++){
+
+    const heart =
+    document.createElement('div');
+
+    heart.classList.add('heart');
+
+    heart.innerHTML = '❤';
+
+    heart.style.left =
+    Math.random()*100 + 'vw';
+
+    heart.style.fontSize =
+    (Math.random()*25+15) + 'px';
+
+    heart.style.animationDuration =
+    (Math.random()*10+8) + 's';
+
+    heart.style.animationDelay =
+    Math.random()*5 + 's';
+
+    heartsContainer.appendChild(heart);
+}
+
+/* START */
+
+function startBolzoo(){
+
+    document.getElementById("musicFrame").src =
+    "https://www.youtube.com/embed/z0vUvOsBqw4?autoplay=1&loop=1&playlist=z0vUvOsBqw4";
+
+    document.getElementById('page1')
+    .classList.add('hidden');
+
+    document.getElementById('page2')
+    .classList.remove('hidden');
+
+    setupDateTime();
+}
+
+/* DATE */
+
+function setupDateTime(){
+
+    const timeSelect =
+    document.getElementById('timeSelect');
+
+    if(timeSelect.children.length > 0) return;
+
+    for(let i=10;i<24;i++){
+
+        let hour =
+        i < 10 ? '0'+i : i;
+
+        timeSelect.innerHTML +=
+        `<option>${hour}:00</option>`;
+    }
+
+    const dateSelect =
+    document.getElementById('dateSelect');
+
+    for(let i=0;i<7;i++){
+
+        let d = new Date();
+
+        d.setDate(d.getDate()+i);
+
+        let dateText =
+        `${d.getFullYear()} он ${d.getMonth()+1} сар ${d.getDate()}`;
+
+        if(d.getMonth() === 5 && d.getDate() === 1){
+
+            dateText =
+            "2026 он 6 сар 1 ❤️ Чиний баярын өдөр 🎉";
+        }
+
+        dateSelect.innerHTML +=
+        `<option>${dateText}</option>`;
+    }
+}
+
+/* NO BUTTON RUN */
+
+function moveBtn(){
+
+    const btn =
+    document.getElementById("noBtn");
+
+    const maxX =
+    window.innerWidth - btn.offsetWidth - 20;
+
+    const maxY =
+    window.innerHeight - btn.offsetHeight - 20;
+
+    btn.style.left =
+    Math.random() * maxX + "px";
+
+    btn.style.top =
+    Math.random() * maxY + "px";
+}
+
+/* CURSOR OIHRTOHOOR ZUGTANA */
+
+document.addEventListener("mousemove", function(e){
+
+    const btn =
+    document.getElementById("noBtn");
+
+    const rect =
+    btn.getBoundingClientRect();
+
+    const distanceX =
+    Math.abs(e.clientX - (rect.left + rect.width/2));
+
+    const distanceY =
+    Math.abs(e.clientY - (rect.top + rect.height/2));
+
+    if(distanceX < 120 && distanceY < 80){
+
+        moveBtn();
+    }
+});
+
+/* SUBMIT */
+
+function thankYouMessage(){
+
+    document.getElementById('page2')
+    .classList.add('hidden');
+
+    document.getElementById('page3')
+    .classList.remove('hidden');
+
+    return false;
+}
+
+</script>
+
+</body>
+</html>
